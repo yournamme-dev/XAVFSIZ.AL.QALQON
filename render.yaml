@@ -3,7 +3,7 @@ services:
     name: xavfsiz-da-qalqon-api
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerContext: .
     healthCheckPath: /api/v1/health
     autoDeploy: true
     envVars:
@@ -47,7 +47,7 @@ services:
     name: xavfsiz-da-qalqon-monitoring
     runtime: docker
     dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    dockerContext: .
     dockerCommand: python -m app.workers.monitoring
     autoDeploy: true
     envVars:
