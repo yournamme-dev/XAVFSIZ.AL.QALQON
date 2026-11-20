@@ -1,0 +1,18 @@
+XAVFSIZ · DA · QALQON — DEPLOY READY PACKAGE
+Release: 1.0.0 deployment candidate
+
+Verified in build environment:
+- Backend Python compile: PASS
+- Backend pytest: 16/16 PASS
+- Production Docker/start script: added
+- Alembic migration on production startup: configured
+- Vercel frontend config: added
+- Render backend blueprint: added
+- GitHub Actions CI: added
+- Production env templates: added
+- API-provider secret placeholders: added (providers are NOT yet integrated)
+- Secret files excluded by .gitignore/.dockerignore
+
+Not falsely marked PASS:
+- Frontend production build could not complete in this execution environment because npm registry installation exceeded the execution timeout. Run npm install && npm run build on the deployment platform or local Windows machine before declaring final production acceptance.
+- External AI/threat-intelligence providers require API keys and integration testing.

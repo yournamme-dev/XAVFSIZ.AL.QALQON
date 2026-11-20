@@ -1,0 +1,19 @@
+XAVFSIZ · DA · QALQON — FINAL STARTUP RELEASE 1.0
+Build review: 2026-09-19
+
+Backend Python compile: PASS
+Backend pytest: 16/16 PASS
+Frontend API client: upgraded with timeout/error handling and real scanner calls
+Frontend scanner workflow: URL/Message/Email/File/Universal-compatible flows wired to FastAPI
+PostgreSQL persistence layer: preserved
+Evidence → Risk Engine architecture: preserved
+
+Frontend production build in this execution environment: NOT VERIFIED
+Reason: npm dependency installation exceeded the available execution window; `next` was therefore not installed in this isolated build environment. This is not reported as PASS.
+
+External-provider capabilities NOT falsely marked active:
+- Threat-intelligence feeds
+- Dynamic malware sandbox
+- OCR/image understanding
+- Generative AI provider
+These require provider/service configuration before production activation.
