@@ -1,4 +1,8 @@
-const backendOrigin = (process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const productionBackendOrigin = "https://xavfsiz-al-qalqon.onrender.com";
+const backendOrigin = (
+  process.env.BACKEND_INTERNAL_URL ||
+  (process.env.NODE_ENV === "production" ? productionBackendOrigin : "http://127.0.0.1:8000")
+).replace(/\/$/, "");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {

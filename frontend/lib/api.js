@@ -127,7 +127,34 @@ export const addTeamMember = (teamId,email,role='member') => request(`/teams/${e
 export const removeTeamMember = (teamId,id) => request(`/teams/${encodeURIComponent(teamId)}/members/${encodeURIComponent(id)}`,{method:'DELETE',headers:authHeader()});
 
 export const lookupIpThreat = (ip) => request('/threat-intel/ip', {method:'POST',body:JSON.stringify({ip})});
-export const chatAssistant = (message, context='') => request('/assistant/chat',{method:'POST',headers:scanHeaders(),body:JSON.stringify({message,context})});
+const canonicalAssistantContext = (context='') => {
+  let raw = context;
+  if (!raw && typeof window !== 'undefined') raw = window.sessionStorage.getItem('xq-ai-context') || '';
+  if (!raw) return '';
+  try {
+    const value = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    if (!value || typeof value !== 'object') return '';
+    const canonical = {
+      locale: value.locale,
+      scanner: value.scanner || value.page,
+      target: value.target,
+      normalized_target: value.normalized_target || value.target,
+      risk_score: value.risk_score ?? value.score,
+      risk_level: value.risk_level || value.level,
+      confidence: value.confidence,
+      evidence: value.evidence || value.signals,
+      recommendations: value.recommendations || (value.recommend ? [value.recommend] : undefined),
+      limitations: value.limitations,
+    };
+    Object.keys(canonical).forEach(key => {
+      if (canonical[key] === undefined || canonical[key] === null) delete canonical[key];
+    });
+    return JSON.stringify(canonical);
+  } catch {
+    return '';
+  }
+};
+export const chatAssistant = (message, context='') => request('/assistant/chat',{method:'POST',headers:scanHeaders(),body:JSON.stringify({message,context:canonicalAssistantContext(context)})});
 export const malwareDetect = (file) => { const body=new FormData(); body.append('file',file); return request('/malware/detect',{method:'POST',headers:authHeader(),body,timeoutMs:60000}); };
 export const yaraScan = (file) => { const body=new FormData(); body.append('file',file); return request('/malware/yara',{method:'POST',headers:authHeader(),body,timeoutMs:60000}); };
 export const sandboxScan = (file) => { const body=new FormData(); body.append('file',file); return request('/malware/sandbox',{method:'POST',headers:authHeader(),body,timeoutMs:60000}); };

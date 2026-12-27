@@ -37,13 +37,17 @@ export function mapApiResultEnhanced(data,page){
   const sources=[];
   evidence.forEach(item=>{const source=SOURCES[item.key];if(source&&!sources.some(x=>x[1]===source[1]))sources.push(source)});
   return {
-    score:data.risk.score,
+    scanner:data.scanner,
+    target:data.normalized_target,
+    normalized_target:data.normalized_target,
+    risk_score:data.risk.score,
+    risk_level:data.risk.level,
     confidence:data.risk.confidence,
+    score:data.risk.score,
     displayScore:data.risk.score,
     level:levelMap[data.risk.level]||String(data.risk.level).toUpperCase(),
     capability:localUrl?'LOKAL API · TARMOQ/REPUTATSIYA TEKSHIRILMAGAN':'REAL API',
     title:`${page} · real API tahlili`,
-    target:data.normalized_target,
     evidence,
     signals:evidence.map(x=>[x.status==='ok'?'good':(['warning','danger'].includes(x.status)?'warn':'wait'),`${x.label}: ${x.detail}`]),
     recommendations:data.recommendations||[],
@@ -54,7 +58,7 @@ export function mapApiResultEnhanced(data,page){
   };
 }
 
-export function EnhancedResult({status,page,text,file,onExplain,result}){
+export function EnhancedResult({status,page,text,file,onExplain,onChat,result}){
   const locale=useLocale();
   const local=(key)=>t(key,{},locale);
   const capability=locale==='en'?'REAL API':locale==='ru'?'РЕАЛЬНЫЙ API':'REAL API';
@@ -71,6 +75,7 @@ export function EnhancedResult({status,page,text,file,onExplain,result}){
     <section className="resultSection"><h3>4. {local('result.sources')}</h3>{r?.sources?.length?r.sources.map(([title,url])=><a className="sourceLink" key={url} href={url} target="_blank" rel="noopener noreferrer">{title}</a>):<p className="mutedResult">{local('result.noSource')}</p>}</section>
     <section className="resultSection"><h3>5. {local('result.limitations')}</h3><ul>{(r?.limitations||[]).map((x,i)=><li key={i}>{x}</li>)}</ul></section>
     <button className="secondary explainBtn" onClick={()=>onExplain(r)}><I.BrainCircuit/> {locale==='en'?'Explain with AI assistant':locale==='ru'?'Объяснить с помощью AI':'AI yordamchida umumlashtirish'}</button>
+    {onChat&&<button className="secondary explainBtn" onClick={()=>onChat(r)}><I.MessageCircle/> {locale==='en'?'Ask the AI assistant':locale==='ru'?'Задать вопрос AI-помощнику':'AI yordamchida savol berish'}</button>}
     <small className="demoWarning"><I.Info/> {locale==='en'?'No complete safety guarantee is provided.':locale==='ru'?'Полная гарантия безопасности не предоставляется.':'Ma’lum xavf belgilarining bir qismi aniqlanmadi. Bu obyekt to‘liq xavfsiz ekanini kafolatlamaydi.'}</small>
   </div>;
 }
